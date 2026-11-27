@@ -2,6 +2,8 @@
 
 A lightweight, zero-dependency parallel build system with clean syntax, designed as a simpler, robust alternative to make for C/C++ and operating system projects.
 
+## UMK WRITTEN IN C WAS MOVED TO LEGACY/ DIRECTORY, UMK SWITCHED FROM C TO WANDC LANGUAGE (https://github.com/user12msd4c/wand2c)
+
 ## Features
 
 - Simple syntax — clean and readable
@@ -101,8 +103,21 @@ umk -n build       # dry-run
 
 ### Manual
 
+The repository includes helper scripts for the Wand build and the preserved C
+version. Run them from any directory:
+
 ```
-gcc -O3 -Wall -Wextra -o umk umk.c
+./scripts/build.sh wand          # build ./umk from umk.w
+./scripts/build.sh legacy        # build ./umk-legacy from legacy/umk.c
+./scripts/test.sh all            # run the test suite against both builds
+```
+
+The Wand compiler can be selected with `WAND2C`. The C compiler and flags can
+be selected with `CC` and `CFLAGS`.
+
+For a direct install after building:
+
+```
 sudo cp umk /usr/local/bin/
 ```
 

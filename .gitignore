@@ -3,3 +3,4 @@ umk
 *.o
 *.d
 result
+umk-legacy
