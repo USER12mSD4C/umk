@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+    <maintainer type="person">
+        <email>user12ms@example.com</email>
+        <name>user12ms</name>
+    </maintainer>
+    <longdescription>
+        umk is a lightweight, zero-dependency parallel build system with clean syntax,
+        designed as a simpler, robust alternative to make for C/C++ and operating system projects.
+        Features include variables, pattern rules, automatic wildcard, built-in functions,
+        special variables, parallel execution, command flags, call targets, content hashing cache,
+        strict syntax validation, and robust argument parsing.
+    </longdescription>
+    <upstream>
+        <remote-id type="github">user12msd4c/umk</remote-id>
+    </upstream>
+</pkgmetadata>

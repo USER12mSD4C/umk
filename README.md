@@ -2,7 +2,10 @@
 
 A lightweight, zero-dependency parallel build system with clean syntax, designed as a simpler, robust alternative to make for C/C++ and operating system projects.
 
-## UMK WRITTEN IN C WAS MOVED TO LEGACY/ DIRECTORY, UMK SWITCHED FROM C TO WANDC LANGUAGE (https://github.com/user12msd4c/wand2c)
+## Status
+
+The C implementation is preserved in `legacy/umk.c`.
+UMK now builds from `umk.w` with [wand2c](https://github.com/user12msd4c/wand2c).
 
 ## Features
 
@@ -323,17 +326,17 @@ A Fedora spec file is available in `packaging/fedora/umk.spec`.
 Create a source tarball:
 
 ```sh
-mkdir -p /tmp/umk-1.0.0/tests
-cp umk.c umk.1 README.md LICENSE /tmp/umk-1.0.0/
-cp tests/run.sh /tmp/umk-1.0.0/tests/
-tar czf umk-1.0.0.tar.gz -C /tmp umk-1.0.0
+mkdir -p /tmp/umk-2.0.0/tests
+cp umk.w umk.1 README.md LICENSE /tmp/umk-2.0.0/
+cp tests/run.sh /tmp/umk-2.0.0/tests/
+tar czf umk-2.0.0.tar.gz -C /tmp umk-2.0.0
 ```
 
 Prepare the RPM build tree:
 
 ```sh
 mkdir -p ~/rpmbuild/SOURCES ~/rpmbuild/SPECS
-cp umk-1.0.0.tar.gz ~/rpmbuild/SOURCES/
+cp umk-2.0.0.tar.gz ~/rpmbuild/SOURCES/
 cp packaging/fedora/umk.spec ~/rpmbuild/SPECS/
 ```
 
@@ -346,7 +349,7 @@ rpmbuild -bb ~/rpmbuild/SPECS/umk.spec
 Install the RPM:
 
 ```sh
-sudo dnf install ~/rpmbuild/RPMS/$(uname -m)/umk-1.0.0-1.*.rpm
+sudo dnf install ~/rpmbuild/RPMS/$(uname -m)/umk-2.0.0-1.*.rpm
 ```
 
 ### Build a source RPM
@@ -357,6 +360,10 @@ rpmbuild -bs ~/rpmbuild/SPECS/umk.spec
 
 For an official Fedora package, the spec file should use the real
 project URL and a valid Fedora packager identity in the changelog.
+
+## Gentoo
+
+An ebuild for version 2.0.0 is available in `packaging/gentoo/umk-2.0.0.ebuild`.
 
 ## License
 

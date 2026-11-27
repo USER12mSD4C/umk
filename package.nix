@@ -1,14 +1,16 @@
-{ lib, stdenv }:
+{ lib, stdenv, wand2c }:
 
 stdenv.mkDerivation {
   pname = "umk";
-  version = "1.0.0";
+  version = "2.0.0";
 
   src = ./.;
 
+  buildInputs = [ wand2c ];
+
   buildPhase = ''
     runHook preBuild
-    $CC -O3 -std=c11 umk.c -o umk
+    wand2c umk.w -o umk
     runHook postBuild
   '';
 

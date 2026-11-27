@@ -1,12 +1,13 @@
 Name:           umk
-Version:        1.0.0
+Version:        2.0.0
 Release:        1%{?dist}
 Summary:        Simple build system
+URL:            https://github.com/user12msd4c/umk
 
 License:        MIT
 Source0:        %{name}-%{version}.tar.gz
 
-BuildRequires:  gcc
+BuildRequires:  wand2c
 Requires:       /bin/sh
 
 %description
@@ -18,8 +19,7 @@ content hash caching, and parallel jobs.
 %setup -q
 
 %build
-%set_build_flags
-%{__cc} %{optflags} -std=c11 -o umk umk.c
+wand2c umk.w -o umk
 
 %install
 install -Dpm 0755 umk %{buildroot}%{_bindir}/umk
@@ -35,5 +35,5 @@ sh tests/run.sh ./umk
 %{_mandir}/man1/umk.1*
 
 %changelog
-* Sun Jun 15 2026 user12ms - 1.0.0-1
-- Initial package.
+* Sat Nov 28 2026 user12msd4c - 2.0.0-1
+- Rewritten in Wand.
